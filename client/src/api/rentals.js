@@ -1,0 +1,10 @@
+import api from './axios';
+export const checkAvailability = (params) => api.get('/rentals/availability', { params });
+export const createRental = (data) => api.post('/rentals', data);
+export const getMyRentals = (params) => api.get('/rentals/mine', { params });
+export const getOwnerRentals = (params) => api.get('/rentals/owner', { params });
+export const approveRental = (id) => api.patch(`/rentals/${id}/approve`);
+export const rejectRental = (id, reason) => api.patch(`/rentals/${id}/reject`, { reason });
+export const pickupRental = (id) => api.patch(`/rentals/${id}/pickup`);
+export const returnRental = (id) => api.patch(`/rentals/${id}/return`);
+export const cancelRental = (id, reason) => api.patch(`/rentals/${id}/cancel`, { reason });

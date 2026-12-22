@@ -1,0 +1,10 @@
+import api from './axios';
+export const getAdminStats = () => api.get('/admin/stats');
+export const getAdminUsers = (params) => api.get('/admin/users', { params });
+export const updateUserStatus = (id, data) => api.patch(`/admin/users/${id}/status`, data);
+export const getAdminProducts = (params) => api.get('/admin/products', { params });
+export const moderateProduct = (id, data) => api.patch(`/admin/products/${id}/moderation`, data);
+export const getAdminBookings = (params) => api.get('/admin/bookings', { params });
+export const getAdminOrders = (params) => api.get('/admin/orders', { params });
+export const getAdminReports = (params) => api.get('/admin/reports', { params });
+export const updateReport = (id, data) => api.patch(`/admin/reports/${id}`, data);

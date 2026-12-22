@@ -1,0 +1,1 @@
+export const CAMPUSES = ['AISSMS IOIT', 'AISSMS', 'AISSMS COE'];
