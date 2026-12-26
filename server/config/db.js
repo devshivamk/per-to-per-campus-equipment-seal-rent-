@@ -10,23 +10,15 @@ if (process.env.MONGO_URI && process.env.MONGO_URI.startsWith('mongodb+srv')) {
   }
 }
 
-let isConnecting = false;
-
 const connectDB = async () => {
-  if (isConnecting) return;
-  isConnecting = true;
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    console.log(`✅ MongoDB connected: ${conn.connection.host}`);
-    isConnecting = false;
-  } catch (err) {
-    console.error('⚠️ DB connection error:', err.message);
-    console.log('📌 Note: If using MongoDB Atlas Free Tier (M0), check if your cluster is paused at https://cloud.mongodb.com and click "Resume". Retrying in 15 seconds...');
-    isConnecting = false;
-    setTimeout(connectDB, 15000);
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is not configured');
   }
+
+  const conn = await mongoose.connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 5000,
+  });
+  console.log(`✅ MongoDB connected: ${conn.connection.host}`);
 };
 
 module.exports = connectDB;

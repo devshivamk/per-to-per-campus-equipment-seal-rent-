@@ -24,9 +24,6 @@ const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
 
-// Connect to MongoDB
-connectDB();
-
 // Security Middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
@@ -106,11 +103,18 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 if (process.env.NODE_ENV !== 'test') {
-  app.listen(PORT, () => {
-    console.log(`\n🚀 CampusGear Server running on port ${PORT}`);
-    console.log(`📍 API: http://localhost:${PORT}/api`);
-    console.log(`🏥 Health: http://localhost:${PORT}/api/health\n`);
-  });
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`\n🚀 CampusGear Server running on port ${PORT}`);
+        console.log(`📍 API: http://localhost:${PORT}/api`);
+        console.log(`🏥 Health: http://localhost:${PORT}/api/health\n`);
+      });
+    })
+    .catch((err) => {
+      console.error('❌ Unable to start server because MongoDB is unavailable:', err.message);
+      process.exitCode = 1;
+    });
 }
 
 module.exports = app;

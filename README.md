@@ -119,6 +119,11 @@ MONGO_URI=your_mongodb_atlas_connection_string
 JWT_SECRET=your_jwt_secret
 ```
 
+MongoDB must be running and reachable before starting the backend. For a local
+MongoDB installation, use `mongodb://localhost:27017/campusgear`; otherwise,
+set `MONGO_URI` to your MongoDB Atlas connection string. The backend will not
+start if it cannot connect to MongoDB.
+
 ### 6. Start the Backend
 
 ```bash
